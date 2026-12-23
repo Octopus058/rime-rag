@@ -4,13 +4,17 @@
 
 Lightweight terminology and RAG sidecar plugin for Rime (Weasel + rime-ice) with Lua hooks, Pinyin prefix search, and hot-reload.
 
-![](assets/demo.gif)
-
 <hr>
 
 </div>
 
 **English** | [中文](README_zh-CN.md)
+
+## Demo
+
+![](assets/demo.gif)
+
+## Overview
 
 This plugin uses lightweight Lua hooks, a standalone Python sidecar process, and asynchronous candidate refresh to look up external terminology under the `ur` prefix and commit matching terms directly.
 

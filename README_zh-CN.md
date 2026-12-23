@@ -4,13 +4,17 @@
 
 适用于 Rime（小狼毫 + rime-ice）的轻量级术语和 RAG 辅助插件，支持 Lua 钩子、拼音前缀搜索及热重载。
 
-![](assets/demo.gif)
-
 <hr>
 
 </div>
 
 [English](README.md) | **中文**
+
+## 演示
+
+![](assets/demo.gif)
+
+## 概况
 
 本项目采用 **Lua 轻量钩子 + 独立 Python Sidecar + 异步结果注入** 架构，通过 `ur` 前缀检索外部术语并直接上屏。
 
