@@ -1,0 +1,2 @@
+pypinyin>=0.51.0
+watchdog>=4.0.0

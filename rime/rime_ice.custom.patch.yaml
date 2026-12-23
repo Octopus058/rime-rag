@@ -1,0 +1,13 @@
+# 雾凇拼音 (rime_ice) 无侵入补丁
+# 用法：复制到 %APPDATA%\Rime\rime_ice.custom.yaml（若已有该文件，请按节点合并）
+# 然后右键小狼毫图标 -> 重新部署 (Deploy)
+
+patch:
+  # 1. 注册 ur 前缀正则（仅中文模式下生效，不与雾凇 uU 拆字及 / 标点冲突）
+  "recognizer/patterns/rime_rag": "^ur[a-z0-9_-]*$"
+
+  # 2. 在处理器链靠前位置插入 rime_rag_processor（捕获 Sidecar 的 F24 刷新信号与 Tab 兜底）
+  "engine/processors/@before 0": "lua_processor@*rime_rag_processor"
+
+  # 3. 注册 rime_rag_translator（仅响应 rime_rag 标签片段，日常打字零开销）
+  "engine/translators/@next": "lua_translator@*rime_rag_translator"

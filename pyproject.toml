@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rime-rag"
+version = "0.1.0"
+description = "Lightweight terminology sidecar and Lua bridge for Rime (Weasel 0.18 + rime-ice)"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+dependencies = [
+    "pypinyin>=0.51.0",
+    "watchdog>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sidecar*"]

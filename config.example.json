@@ -1,0 +1,30 @@
+{
+  "active_kb": "demo",
+  "fallback_kb": "demo",
+  "candidate_tag": "RAG",
+  "ipc_dir": "%LOCALAPPDATA%\\rime_rag\\ipc",
+  "cache_dir": "%LOCALAPPDATA%\\rime_rag\\cache",
+  "log_file": "%LOCALAPPDATA%\\rime_rag\\sidecar.log",
+  "refresh": {
+    "enable_f24_wakeup": true,
+    "debounce_ms": 12
+  },
+  "search": {
+    "default_limit": 8,
+    "max_polyphone_variants": 8
+  },
+  "knowledge_bases": {
+    "demo": {
+      "type": "term_file",
+      "display_name": "Built-in Demo",
+      "path": "data/demo_terms.json",
+      "auto_cache": false
+    },
+    "my_terms": {
+      "type": "term_file",
+      "display_name": "My Glossary",
+      "path": "data/my_terms.json",
+      "auto_cache": false
+    }
+  }
+}
