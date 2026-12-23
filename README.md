@@ -1,16 +1,21 @@
-# rime_rag
+<div align="center">
+
+# rime rag
+
+Lightweight terminology and RAG sidecar plugin for Rime (Weasel + rime-ice) with Lua hooks, Pinyin prefix search, and hot-reload.
+
+![](assets/demo.gif)
+
+<hr>
+
+</div>
 
 **English** | [中文](README_zh-CN.md)
 
-Terminology and RAG sidecar plugin for **Rime (Weasel 0.18+ with rime-ice on Windows)**. It uses
-lightweight Lua hooks, a standalone Python sidecar process, and asynchronous candidate refresh to
-look up external terminology under the `ur` prefix and commit matching terms directly.
+This plugin uses lightweight Lua hooks, a standalone Python sidecar process, and asynchronous candidate refresh to look up external terminology under the `ur` prefix and commit matching terms directly.
 
 The plugin mounts as an independent patch: it does not modify the stock `rime-ice` schema files.
-Installing copies three Lua modules and writes a `rime_ice.custom.yaml` patch; uninstalling removes
-the hooks and backs up the patch file.
-
-Current version: **0.1.0**
+Installing copies three Lua modules and writes a `rime_ice.custom.yaml` patch; uninstalling removes the hooks and backs up the patch file.
 
 ## Features
 
@@ -56,13 +61,12 @@ To skip login autostart, run `powershell -ExecutionPolicy Bypass -File .\scripts
 
 ### Uninstall
 
-Run **`uninstall.bat`** (or `scripts\uninstall.ps1`), then right-click the Weasel tray icon and
-select **Re-deploy**.
+Run **`uninstall.bat`** (or `scripts\uninstall.ps1`), then right-click the Weasel tray icon and select **Re-deploy**.
 
 ## Configuring your own knowledge base or RAG
 
-The sidecar reads **`config.json`** in the repository root (see `config.example.json` for the
-template). Relative paths resolve against the directory containing `config.json`.
+The sidecar reads **`config.json`** in the repository root (see `config.example.json` for the template).
+Relative paths resolve against the directory containing `config.json`.
 
 ### Option A: JSON glossary
 
@@ -95,13 +99,11 @@ template). Relative paths resolve against the directory containing `config.json`
    }
    ```
 
-The sidecar reloads the updated file within about 0.5 s; neither restarting the sidecar nor
-redeploying Rime is required.
+The sidecar reloads the updated file within about 0.5 s; neither restarting the sidecar nor redeploying Rime is required.
 
 ### Option B: Custom RAG or database adapter
 
-Add a Python module under `sidecar/sources/` that subclasses `BaseKnowledgeSource` and implements
-`load_terms()`:
+Add a Python module under `sidecar/sources/` that subclasses `BaseKnowledgeSource` and implements `load_terms()`:
 
 ```python
 from sidecar.sources.base import BaseKnowledgeSource, TermEntry
@@ -124,8 +126,8 @@ SOURCE_REGISTRY = {
 }
 ```
 
-Add a matching entry with `"type": "my_rag"` in `config.json` and restart the sidecar. No changes to
-the Rime Lua files are needed.
+Add a matching entry with `"type": "my_rag"` in `config.json` and restart the sidecar.
+No changes to the Rime Lua files are needed.
 
 ### Candidate tag
 
@@ -194,11 +196,10 @@ scripts/
 
 ## Known limitations
 
-- **Elevated (UAC) windows**: Windows UIPI blocks `SendInput(VK_F24)` from a non-elevated sidecar
-  when an administrator window holds focus. Press `Tab` or continue typing to pull ready results.
-- **Double Pinyin (Shuangpin)**: `ur` does not collide with any full-Pinyin syllable, but it maps to
-  a valid syllable in some Shuangpin layouts (such as Xiaohe, where `u=sh` and `r=uan`). Shuangpin
-  users should change the prefix in `rime_ice.custom.yaml` and `rime_rag_*.lua`.
+- **Elevated (UAC) windows**: Windows UIPI blocks `SendInput(VK_F24)` from a non-elevated sidecar when an administrator window holds focus.
+  Press `Tab` or continue typing to pull ready results.
+- **Double Pinyin (Shuangpin)**: `ur` does not collide with any full-Pinyin syllable, but it maps to a valid syllable in some Shuangpin layouts (such as Xiaohe, where `u=sh` and `r=uan`).
+  Shuangpin users should change the prefix in `rime_ice.custom.yaml` and `rime_rag_*.lua`.
 - **Existing `rime_ice.custom.yaml`**: the installer does not overwrite an existing custom file.
   Merge `rime/rime_ice.custom.patch.yaml` manually, or pass `-ForcePatch`.
 

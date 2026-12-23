@@ -1,12 +1,21 @@
-# rime_rag
+<div align="center">
+
+# rime rag
+
+适用于 Rime（小狼毫 + rime-ice）的轻量级术语和 RAG 辅助插件，支持 Lua 钩子、拼音前缀搜索及热重载。
+
+![](assets/demo.gif)
+
+<hr>
+
+</div>
 
 [English](README.md) | **中文**
 
-面向 **Rime（Windows 小狼毫 0.18+ 与雾凇拼音）** 的知识库 / RAG 术语边车插件。项目采用 **Lua 轻量钩子 + 独立 Python Sidecar + 异步结果注入** 架构，通过 `ur` 前缀检索外部术语并直接上屏。
+本项目采用 **Lua 轻量钩子 + 独立 Python Sidecar + 异步结果注入** 架构，通过 `ur` 前缀检索外部术语并直接上屏。
 
-插件以独立补丁方式挂载，不修改雾凇拼音原方案文件。安装仅复制三个 Lua 模块并生成 `rime_ice.custom.yaml` 补丁；卸载时移除钩子并备份补丁文件。
-
-当前版本：**0.1.0**
+插件以独立补丁方式挂载，不修改雾凇拼音原方案文件。
+安装仅复制三个 Lua 模块并生成 `rime_ice.custom.yaml` 补丁；卸载时移除钩子并备份补丁文件。
 
 ## 特性
 
@@ -56,7 +65,8 @@
 
 ## 配置自己的知识库 / 接入 RAG
 
-Sidecar 读取仓库根目录的 **`config.json`**（模板见 `config.example.json`）。相对路径均基于 `config.json` 所在目录解析。
+Sidecar 读取仓库根目录的 **`config.json`**（模板见 `config.example.json`）。
+相对路径均基于 `config.json` 所在目录解析。
 
 ### 方式 A：使用自己的 JSON 术语表
 
@@ -185,8 +195,10 @@ scripts/
 
 ## 已知限制
 
-- **UAC 提权窗口**：前台焦点为管理员权限窗口、而 Sidecar 以普通用户运行时，Windows UIPI 会拦截 `SendInput(VK_F24)` 自动唤醒。此时按 `Tab` 或继续按键即可拉取已就绪结果。
-- **双拼方案**：`ur` 在全拼下不与任何音节冲突，但在部分双拼方案（如小鹤双拼 `u=sh`、`r=uan`）会与正常音节重叠。双拼用户需在 `rime_ice.custom.yaml` 与 `rime_rag_*.lua` 中更换前缀。
+- **UAC 提权窗口**：前台焦点为管理员权限窗口、而 Sidecar 以普通用户运行时，Windows UIPI 会拦截 `SendInput(VK_F24)` 自动唤醒。
+  此时按 `Tab` 或继续按键即可拉取已就绪结果。
+- **双拼方案**：`ur` 在全拼下不与任何音节冲突，但在部分双拼方案（如小鹤双拼 `u=sh`、`r=uan`）会与正常音节重叠。
+  双拼用户需在 `rime_ice.custom.yaml` 与 `rime_rag_*.lua` 中更换前缀。
 - **已存在 `rime_ice.custom.yaml`**：安装脚本不会覆盖已有配置文件，请按 `rime/rime_ice.custom.patch.yaml` 手动合并，或传入 `-ForcePatch`。
 
 ## License
