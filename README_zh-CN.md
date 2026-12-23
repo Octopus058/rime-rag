@@ -208,3 +208,7 @@ scripts/
 ## License
 
 GPL-3.0，详见 [LICENSE](LICENSE)。
+
+## 鸣谢
+
+[Linux Do](https://linux.do/)
